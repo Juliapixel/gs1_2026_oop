@@ -11,11 +11,15 @@ public abstract class SistemaPropulsao {
      * a potência máxima suportada
      */
     protected double potencia;
+    protected double empuxoAtual;
+    protected String nome;
     private boolean isLigado;
 
-    SistemaPropulsao() {
+    SistemaPropulsao(String nome) {
+        this.nome = nome;
         potencia = 0.0;
         deltaV = 0.0;
+        empuxoAtual = 0.0;
     }
 
     public boolean isLigado() {
@@ -32,6 +36,8 @@ public abstract class SistemaPropulsao {
 
     public void desligar() {
         this.setLigado(false);
+        this.potencia = 0.0;
+        this.empuxoAtual = 0.0;
     }
 
     public double getPotencia() {
@@ -39,11 +45,35 @@ public abstract class SistemaPropulsao {
     }
 
     public void setPotencia(double potencia) {
-        this.potencia = Math.clamp(potencia, 0.0, 1.0);
+        if (potencia < 0.0 || potencia > 1.0) {
+            throw new IllegalArgumentException("Potência deve ficar entre 0% e 100%.");
+        }
+        this.potencia = potencia;
     }
 
     public double getDeltaV() {
         return deltaV;
     }
 
+    public double getEmpuxoAtual() {
+        return empuxoAtual;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    protected void prepararAceleracao(double percentualPotencia) {
+        if (!isLigado()) {
+            throw new IllegalStateException("Ligue o sistema de propulsão antes de acelerar.");
+        }
+        if (percentualPotencia < 0.0 || percentualPotencia > 100.0) {
+            throw new IllegalArgumentException("Potência deve ficar entre 0 e 100.");
+        }
+        setPotencia(percentualPotencia / 100.0);
+    }
+
+    public abstract double acelerar(double percentualPotencia);
+
+    public abstract double calcularEmpuxo();
 }

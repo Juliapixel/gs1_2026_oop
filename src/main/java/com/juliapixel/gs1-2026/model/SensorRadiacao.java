@@ -13,7 +13,7 @@ public class SensorRadiacao extends ComponenteEspacial implements Sensor<Double>
 
     /** Retorna a dose de radiação em microSieverts (uSv) por hora */
     @Override
-    public Double lerSensor() {
+    public Double lerValor() {
         if (isLigado()) {
             return Math.random() * 70.0 + 30.0;
         } else {
@@ -37,5 +37,20 @@ public class SensorRadiacao extends ComponenteEspacial implements Sensor<Double>
     @Override
     public String unidade() {
         return "uSv/h";
+    }
+
+    @Override
+    public boolean verificarFuncionamento() {
+        return isLigado() && !Double.isNaN(lerValor());
+    }
+
+    @Override
+    public String retornarTipo() {
+        return "Sensor de Radiação";
+    }
+
+    @Override
+    public String diagnosticar() {
+        return retornarTipo() + " " + id + " - " + getStatus();
     }
 }

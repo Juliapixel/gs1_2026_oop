@@ -5,7 +5,8 @@ public enum Menu {
     PROPULSAO(2),
     DADOS(3),
     ALERTAS(4),
-    SAIR(5);
+    STATUS(5),
+    SAIR(6);
 
     private final int opcao;
 
@@ -33,6 +34,8 @@ public enum Menu {
                 return "Propulsão";
             case SENSORES:
                 return "Sensores";
+            case STATUS:
+                return "Status completo";
             case SAIR:
                 return "Sair";
             default:

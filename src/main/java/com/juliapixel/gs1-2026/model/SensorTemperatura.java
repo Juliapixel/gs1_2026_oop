@@ -13,7 +13,7 @@ public class SensorTemperatura extends ComponenteEspacial implements Sensor<Doub
 
     /** Retorna a temperatura em Kelvin */
     @Override
-    public Double lerSensor() {
+    public Double lerValor() {
         if (isLigado()) {
             return Math.random() * 10.0 + 295;
         } else {
@@ -39,5 +39,20 @@ public class SensorTemperatura extends ComponenteEspacial implements Sensor<Doub
     @Override
     public String unidade() {
         return "K";
+    }
+
+    @Override
+    public boolean verificarFuncionamento() {
+        return isLigado() && !Double.isNaN(lerValor());
+    }
+
+    @Override
+    public String retornarTipo() {
+        return "Sensor de Temperatura";
+    }
+
+    @Override
+    public String diagnosticar() {
+        return retornarTipo() + " " + id + " - " + getStatus();
     }
 }

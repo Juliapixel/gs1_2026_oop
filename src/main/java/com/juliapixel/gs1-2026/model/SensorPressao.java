@@ -13,7 +13,7 @@ public class SensorPressao extends ComponenteEspacial implements Sensor<Double> 
 
     /** Retorna a pressão em atmosferas (atm) */
     @Override
-    public Double lerSensor() {
+    public Double lerValor() {
         if (isLigado()) {
             return Math.random() * 0.1 + 0.95;
         } else {
@@ -38,5 +38,20 @@ public class SensorPressao extends ComponenteEspacial implements Sensor<Double> 
     @Override
     public String unidade() {
         return "atm";
+    }
+
+    @Override
+    public boolean verificarFuncionamento() {
+        return isLigado() && !Double.isNaN(lerValor());
+    }
+
+    @Override
+    public String retornarTipo() {
+        return "Sensor de Pressão";
+    }
+
+    @Override
+    public String diagnosticar() {
+        return retornarTipo() + " " + id + " - " + getStatus();
     }
 }

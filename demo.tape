@@ -78,9 +78,23 @@ Sleep 5s
 
 Type "2" Sleep 500ms Enter
 
-Sleep 5s
+Sleep 3s
+
+Type "1" Sleep 500ms Enter
+Type "50" Sleep 500ms Enter
 
 Type "3" Sleep 500ms Enter
+Type "3" Sleep 500ms Enter
+Type "GS2026" Sleep 500ms Enter
+
+Type "3" Sleep 500ms Enter
+Type "2" Sleep 500ms Enter
+Type "GS2026" Sleep 500ms Enter
+Type "123.0, -67.67, 200.0003" Sleep 500ms Enter
+
+Type "3" Sleep 500ms Enter
+Type "3" Sleep 500ms Enter
+Type "GS2026" Sleep 500ms Enter
 
 Sleep 5s
 
@@ -89,5 +103,9 @@ Type "4" Sleep 500ms Enter
 Sleep 5s
 
 Type "5" Sleep 500ms Enter
+
+Sleep 5s
+
+Type "6" Sleep 500ms Enter
 
 Sleep 5s
